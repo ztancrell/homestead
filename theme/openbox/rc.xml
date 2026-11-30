@@ -248,6 +248,11 @@
         <desktop>4</desktop>
       </action>
     </keybind>
+    <keybind key="W-F12">
+      <action name="Execute">
+        <command>/usr/share/homestead/scripts/homestead-keys</command>
+      </action>
+    </keybind>
     <keybind key="W-d">
       <action name="ToggleShowDesktop"/>
     </keybind>
@@ -812,6 +817,20 @@
       </position>
       <focus>yes</focus>
       <maximized>no</maximized>
+    </application>
+    <!-- homestead-keys (W-F12): the keybind cheat sheet popup, centred on the monitor with the
+         mouse, above other windows, out of the taskbar and the window cycling -->
+    <application class="homestead-keys">
+      <decor>no</decor>
+      <position force="yes">
+        <x>center</x>
+        <y>center</y>
+        <monitor>mouse</monitor>
+      </position>
+      <focus>yes</focus>
+      <layer>above</layer>
+      <skip_pager>yes</skip_pager>
+      <skip_taskbar>yes</skip_taskbar>
     </application>
     <!--
   # this is an example with comments through out. use these to make your

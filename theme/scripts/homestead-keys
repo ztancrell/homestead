@@ -1,0 +1,195 @@
+#!/bin/sh
+# Keybind cheat sheet: every <keybind> in the Openbox rc.xml as key and what it does, grouped into
+# sections (Desktops, Windows, Apps, Media & System, Other) laid out side by side. Window mode opens
+# a borderless translucent kitty popup (class homestead-keys; rc.xml has its placement rule) that
+# any key closes. Only one popup at a time: a second launch while one is open closes it.
+# Usage: homestead-keys [--print] [rc.xml]
+# --print writes the layout to stdout instead, $COLUMNS wide (default 150). Default file:
+# ~/.config/openbox/rc.xml, else the system one from homestead-theme, /etc/xdg/openbox/rc.xml.
+
+mode=window
+case $1 in --print | --show) mode=${1#--}; shift ;; esac
+rc=$1
+if [ -z "$rc" ]; then
+    rc=${XDG_CONFIG_HOME:-$HOME/.config}/openbox/rc.xml
+    [ -r "$rc" ] || rc=/etc/xdg/openbox/rc.xml
+fi
+[ -r "$rc" ] || { echo "homestead-keys: cannot read $rc" >&2; exit 1; }
+
+# rc.xml has a default namespace, so match elements by local-name().
+x() { xmllint --xpath "$1" "$rc" 2>/dev/null; }
+KB="//*[local-name()='keybind']"
+
+# W-A-f -> Super+Alt+F
+human() {
+    k=$1 out=
+    while :; do
+        case $k in
+        W-?*) out=${out}Super+ k=${k#W-} ;;
+        A-?*) out=${out}Alt+ k=${k#A-} ;;
+        C-?*) out=${out}Ctrl+ k=${k#C-} ;;
+        S-?*) out=${out}Shift+ k=${k#S-} ;;
+        M-?*) out=${out}Meta+ k=${k#M-} ;;
+        H-?*) out=${out}Hyper+ k=${k#H-} ;;
+        *) break ;;
+        esac
+    done
+    case $k in [a-z]) k=$(printf %s "$k" | tr a-z A-Z) ;; esac
+    printf %s "$out$k"
+}
+
+# Section of a binding, from its last key, its action names and its first command.
+section() { # rawkey names command
+    case $1 in XF86* | *Print) echo "Media & System"; return ;; esac
+    case " $2 " in
+    *" Exit "* | *" Reconfigure "* | *" Restart "* | *" ShowMenu "* | *" SessionLogout "*)
+        echo "Media & System"; return ;;
+    *Desktop*) echo Desktops; return ;;
+    esac
+    case $3 in *lock* | *suspend* | *shutdown* | *reboot*) echo "Media & System"; return ;; esac
+    case " $2 " in *" Execute "*) echo Apps; return ;; esac
+    case $2 in
+    Close* | Kill* | Iconify* | *Maximize* | Move* | Resize* | Grow* | Shrink* | Focus* | Unfocus* | \
+        Raise* | Lower* | NextWindow* | PreviousWindow* | Directional* | *Fullscreen* | *Shade* | \
+        *Decorat* | *AlwaysOn* | SendToLayer* | Activate*)
+        echo Windows ;;
+    *) echo Other ;;
+    esac
+}
+
+# One "section<TAB>key<TAB>action" line per keybind, in file order. A chain key (a keybind inside
+# a keybind) reads "Ctrl+X then K"; the outer keybind of a chain shows "(chain)". A command shows
+# its program without the directory: /usr/share/homestead/scripts/lock.sh -> lock.sh.
+rows() {
+    n=$(x "count($KB)") || return 1
+    i=1
+    while [ "$i" -le "$n" ]; do
+        K="($KB)[$i]"
+        depth=$(x "count($K/ancestor-or-self::*[local-name()='keybind'])")
+        key=
+        while [ "$depth" -ge 1 ]; do
+            raw=$(x "string($K/ancestor-or-self::*[local-name()='keybind'][$depth]/@key)")
+            key=${key:+$key then }$(human "$raw")
+            depth=$((depth - 1))
+        done
+        acts= names= cmd=
+        na=$(x "count($K/*[local-name()='action'])")
+        a=1
+        while [ "$a" -le "$na" ]; do
+            A="$K/*[local-name()='action'][$a]"
+            name=$(x "string($A/@name)")
+            names="$names $name"
+            case $name in
+            Execute)
+                # <execute> is the pre-3.4 spelling of <command>
+                act=$(x "normalize-space($A/*[local-name()='command' or local-name()='execute'])")
+                cmd=${cmd:-$act}
+                prog=${act%% *} rest=${act#"$prog"}
+                act=${prog##*/}$rest ;;
+            *)
+                # Leaf options only (desktop, menu, wrap...). A single one of the usual value
+                # options shows bare ("Desktop 2"); others show as name=value.
+                act=$name
+                nl=$(x "count($A/*[not(*)])")
+                l=1
+                while [ "$l" -le "$nl" ]; do
+                    L="($A/*[not(*)])[$l]"
+                    opt=$(x "local-name($L)") val=$(x "normalize-space($L)")
+                    case $nl:$opt in
+                    1:desktop | 1:menu | 1:direction | 1:to | 1:edge) act="$act $val" ;;
+                    *) act="$act $opt=$val" ;;
+                    esac
+                    l=$((l + 1))
+                done ;;
+            esac
+            acts=${acts:+$acts; }$act
+            a=$((a + 1))
+        done
+        printf '%s\t%s\t%s\n' "$(section "$raw" "${names# }" "$cmd")" "$key" "${acts:-(chain)}"
+        i=$((i + 1))
+    done
+}
+
+# Sections as blocks: a short block stacks under the previous one when the pair is at most 1.5x
+# the tallest block; columns sit side by side, wrapping to a new band when the next one would
+# pass width $1. Actions longer than 30 characters end in "~". hl=1 colours the headings with the
+# theme's red (color1).
+layout() { # width hl
+    awk -F '\t' -v W="$1" -v hl="$2" '
+    { r = ++n[$1]; k[$1, r] = $2; v[$1, r] = (length($3) > 30 ? substr($3, 1, 29) "~" : $3)
+      if (length($2) > kw[$1]) kw[$1] = length($2) }
+    END {
+        split("Desktops|Windows|Apps|Media & System|Other", order, "|")
+        for (o = 1; o <= 5; o++) {
+            s = order[o]; if (!n[s]) continue
+            b = ++nb; bh[b] = n[s] + 1; bl[b, 1] = (hl ? "\033[1;31m" s "\033[0m" : s); bw[b] = length(s)
+            for (r = 1; r <= n[s]; r++) {
+                bl[b, r + 1] = sprintf("%-" kw[s] "s  %s", k[s, r], v[s, r])
+                if (length(bl[b, r + 1]) > bw[b]) bw[b] = length(bl[b, r + 1])
+            }
+            if (bh[b] > maxh) maxh = bh[b]
+        }
+        # stack blocks into columns
+        for (b = 1; b <= nb; b++) {
+            if (nc && h[nc] + 1 + bh[b] <= int(maxh * 1.5)) { h[nc]++; line[nc, h[nc]] = "" }
+            else { nc++; h[nc] = 0; cw[nc] = 0 }
+            for (r = 1; r <= bh[b]; r++) {
+                line[nc, ++h[nc]] = bl[b, r]; vis[nc, h[nc]] = (r == 1 ? length(bl[b, 1]) - (hl ? 11 : 0) : length(bl[b, r]))
+            }
+            if (bw[b] > cw[nc]) cw[nc] = bw[b]
+        }
+        gap = 3; c = 1
+        while (c <= nc) {
+            # this band: columns c..e that fit W (at least one)
+            tot = cw[c]; e = c; hh = h[c]
+            while (e < nc && tot + gap + cw[e + 1] <= W) { e++; tot += gap + cw[e]; if (h[e] > hh) hh = h[e] }
+            if (c > 1) print ""
+            for (r = 1; r <= hh; r++) {
+                out = ""
+                for (j = c; j <= e; j++) {
+                    cell = ((j, r) in line) ? line[j, r] : ""; len = ((j, r) in vis) ? vis[j, r] : 0
+                    out = out (j > c ? sprintf("%" gap "s", "") : "") cell sprintf("%" (cw[j] - len) "s", "")
+                }
+                sub(/ +$/, "", out); print out
+            }
+            c = e + 1
+        }
+    }'
+}
+
+case $mode in
+print)
+    rows | layout "${COLUMNS:-150}" 0
+    exit ;;
+show) # inside the kitty popup
+    cols=$(tput cols 2>/dev/null || echo 150)
+    printf '\033[?25l\n  \033[1;31mKEYBINDS\033[0m\n\n'
+    rows | layout "$((cols - 3))" 1 | sed 's/^/  /'
+    printf '\n  \033[90many key closes\033[0m'
+    stty -icanon -echo 2>/dev/null
+    dd bs=1 count=1 >/dev/null 2>&1
+    exit ;;
+esac
+
+# The lock is held by this shell and kitty (fd 9) until the popup closes. It holds kitty's pid
+# ($$ stays the same through exec), so a second launch while the popup is open closes it.
+lock=${XDG_RUNTIME_DIR:-/tmp}/homestead-keys.lock
+exec 9<>"$lock" # <> does not truncate: a second launch must still read the pid
+if ! flock -n 9; then
+    # Kill only a live kitty under the recorded pid; the lock being held means the popup is open.
+    read -r pid <"$lock"
+    case $pid in '' | *[!0-9]*) exit 0 ;; esac
+    [ "$(cat "/proc/$pid/comm" 2>/dev/null)" = kitty ] && kill "$pid"
+    exit 0
+fi
+echo $$ >"$lock"
+# Size the popup to the content: at most 156 columns (one 1920 px monitor at the theme's 15 pt
+# DejaVu Sans Mono), plus the 2-column margin and the title and footer lines.
+body=$(rows | layout 154 0)
+w=$(printf '%s\n' "$body" | awk '{ if (length > m) m = length } END { print m + 3 }')
+h=$(printf '%s\n' "$body" | wc -l)
+# Colours and font come from the kitty config (Homestead's /etc/xdg/kitty/homestead.conf).
+exec kitty --class homestead-keys --title KEYBINDS \
+    -o hide_window_decorations=yes -o background_opacity=0.85 -o remember_window_size=no \
+    -o initial_window_width="${w}c" -o initial_window_height="$((h + 6))c" \
+    -o confirm_os_window_close=0 "$0" --show "$rc"
