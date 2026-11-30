@@ -3,9 +3,12 @@
 # the screensaver key. Pauses dunst so notifications don't draw over i3lock, and resumes it
 # after unlock; dunst then shows the notifications it held back.
 
-# Resume dunst however the script ends: unlock, INT or TERM (exit runs the EXIT trap).
-# Failures are ignored, e.g. when dunst isn't running.
-trap 'dunstctl set-paused false >/dev/null 2>&1' EXIT
+# Resume dunst when the script ends, unless i3lock is still up (the script was killed while
+# locked): then dunst stays paused, so notifications never draw over the lock; run
+# `dunstctl set-paused false` or lock and unlock again to release them. INT and TERM exit, which
+# runs the EXIT trap; kill -9 runs no trap and also leaves dunst paused. Failures are ignored,
+# e.g. when dunst isn't running.
+trap '[[ -n $lock_pid ]] && kill -0 "$lock_pid" 2>/dev/null || dunstctl set-paused false >/dev/null 2>&1' EXIT
 trap 'exit 1' INT TERM
 
 dunstctl set-paused true >/dev/null 2>&1
