@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fixture for homestead-keys.sh: one keybind of each shape homestead-keys formats, and one per section. -->
+<openbox_config xmlns="http://openbox.org/3.4/rc" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <keyboard>
+    <keybind key="W-F2">
+      <action name="Desktop">
+        <desktop>2</desktop>
+      </action>
+    </keybind>
+    <keybind key="W-F1">
+      <action name="Desktop"/>
+    </keybind>
+    <keybind key="C-A-Left">
+      <action name="DesktopLeft">
+        <wrap>no</wrap>
+      </action>
+    </keybind>
+    <keybind key="C-A-Tab">
+      <action name="NextWindow">
+        <panels>yes</panels>
+        <desktop>yes</desktop>
+      </action>
+    </keybind>
+    <keybind key="W-t">
+      <action name="Execute">
+        <command>kitty</command>
+        <startupnotify>
+          <enabled>yes</enabled>
+          <name>Terminal</name>
+        </startupnotify>
+      </action>
+    </keybind>
+    <keybind key="A-S-Tab">
+      <action name="Execute">
+        <execute>sh -c 'echo  a	b'</execute>
+      </action>
+    </keybind>
+    <keybind key="A-Escape">
+      <action name="Lower"/>
+      <action name="Unfocus"/>
+    </keybind>
+    <keybind key="C-x">
+      <keybind key="k">
+        <action name="Close"/>
+      </keybind>
+    </keybind>
+    <keybind key="W-l">
+      <action name="Execute">
+        <command>/usr/share/homestead/scripts/lock.sh</command>
+      </action>
+    </keybind>
+    <keybind key="XF86AudioPlay">
+      <action name="ShowMenu">
+        <menu>root-menu</menu>
+      </action>
+    </keybind>
+  </keyboard>
+</openbox_config>

@@ -52,6 +52,13 @@ The screenshot keys run `scripts/homestead-shot`: Print captures the whole scree
 dragged rectangle (or a clicked window; Esc cancels), Alt+Print the focused window. scrot saves a
 PNG to `~/Pictures/Screenshots/` (the XDG pictures dir), xclip copies its path to the clipboard,
 and a dunst popup names the file, so a screenshot is one paste away from a Claude Code prompt.
+W-F12 runs `scripts/homestead-keys`: a borderless, translucent kitty popup (class `homestead-keys`,
+centred and kept above by an `<applications>` rule in `rc.xml`) listing every `<keybind>` in the
+Openbox `rc.xml` in use (`~/.config/openbox/rc.xml`, else `/etc/xdg/openbox/rc.xml`), grouped by
+action into Desktops, Windows, Apps, Media & System and Other columns (W- shows as Super+, A- Alt+,
+C- Ctrl+, S- Shift+). Any key or a second W-F12 closes it; only one is open at a time.
+`homestead-keys --print [rc.xml]` prints the same layout, `$COLUMNS` wide;
+`theme/tests/homestead-keys.sh` checks it against a fixture.
 The media keys (play/pause, next, previous, stop) run `playerctl`, so they control whichever MPRIS
 player is running (mpv with mpv-mpris). W-m opens mpv with `--player-operation-mode=pseudo-gui`,
 an empty window you can drop files on.

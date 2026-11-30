@@ -14,6 +14,11 @@ paplay --volume=26214 /usr/share/homestead/sounds/desktop-login.oga >/dev/null 2
 # screen lock: lock.sh (i3lock, dunst paused while locked) before every suspend (elogind's PrepareForSleep;
 # rc.xml's XF86Sleep runs loginctl suspend), on loginctl lock-session and when the X screensaver starts.
 # --transfer-sleep-lock holds the suspend until i3lock is up (lock.sh closes its copy of the lock fd).
+# Lock first, monitors off a minute later (X's defaults fire both at 600 s); no X blanking: while X
+# blanks, the TearFree screen stops updating, so i3lock stayed hidden behind the last frame until input.
+xset s noblank
+xset s 600 600
+xset dpms 0 0 660
 xss-lock --transfer-sleep-lock -- /usr/share/homestead/scripts/lock.sh &
 
 # USB plug/unplug sounds
