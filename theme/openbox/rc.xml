@@ -335,7 +335,7 @@
     </keybind>
     <keybind key="W-l">
       <action name="Execute">
-        <command>slock</command>
+        <command>/usr/share/homestead/scripts/lock.sh</command>
         <startupnotify>
           <enabled>yes</enabled>
           <name>lock</name>
@@ -420,7 +420,7 @@
     </keybind>
     <keybind key="XF86ScreenSaver">
       <action name="Execute">
-        <command>slock</command>
+        <command>/usr/share/homestead/scripts/lock.sh</command>
       </action>
     </keybind>
     <keybind key="XF86Sleep">
