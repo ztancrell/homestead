@@ -16,10 +16,6 @@ if [ -z "$rc" ]; then
 fi
 [ -r "$rc" ] || { echo "homestead-keys: cannot read $rc" >&2; exit 1; }
 
-# rc.xml has a default namespace, so match elements by local-name().
-x() { xmllint --xpath "$1" "$rc" 2>/dev/null; }
-KB="//*[local-name()='keybind']"
-
 # W-A-f -> Super+Alt+F
 human() {
     k=$1 out=
@@ -60,54 +56,76 @@ section() { # rawkey names command
 # One "section<TAB>key<TAB>action" line per keybind, in file order. A chain key (a keybind inside
 # a keybind) reads "Ctrl+X then K"; the outer keybind of a chain shows "(chain)". A command shows
 # its program without the directory: /usr/share/homestead/scripts/lock.sh -> lock.sh.
+# One xmllint call reads rc.xml: its canonical form (C14N: no empty-element tags, attributes in
+# double quotes, entities and CDATA resolved, text escaped only as &amp; &lt; &gt; &#xD;). awk
+# walks that markup and writes one record per keybind, in file order:
+# keys (outermost first, split by RS) US action names US first command US actions.
 rows() {
-    n=$(x "count($KB)") || return 1
-    i=1
-    while [ "$i" -le "$n" ]; do
-        K="($KB)[$i]"
-        depth=$(x "count($K/ancestor-or-self::*[local-name()='keybind'])")
-        key=
-        while [ "$depth" -ge 1 ]; do
-            raw=$(x "string($K/ancestor-or-self::*[local-name()='keybind'][$depth]/@key)")
-            key=${key:+$key then }$(human "$raw")
-            depth=$((depth - 1))
-        done
-        acts= names= cmd=
-        na=$(x "count($K/*[local-name()='action'])")
-        a=1
-        while [ "$a" -le "$na" ]; do
-            A="$K/*[local-name()='action'][$a]"
-            name=$(x "string($A/@name)")
-            names="$names $name"
-            case $name in
-            Execute)
-                # <execute> is the pre-3.4 spelling of <command>
-                act=$(x "normalize-space($A/*[local-name()='command' or local-name()='execute'])")
-                cmd=${cmd:-$act}
-                prog=${act%% *} rest=${act#"$prog"}
-                act=${prog##*/}$rest ;;
-            *)
+    xml=$(xmllint --c14n "$rc" 2>/dev/null) || return 1
+    us=$(printf '\037') rs=$(printf '\036')
+    printf '%s\n' "$xml" | awk -v RS='\001' '
+    function unesc(s) {
+        gsub(/&lt;/, "<", s); gsub(/&gt;/, ">", s); gsub(/&quot;/, "\"", s); gsub(/&#x9;/, "\t", s)
+        gsub(/&#xA;/, "\n", s); gsub(/&#xD;/, "\r", s); gsub(/&amp;/, "\\&", s); return s
+    }
+    function norm(s) { gsub(/[ \t\n\r]+/, " ", s); sub(/^ /, "", s); sub(/ $/, "", s); return s }
+    function attr(t, a) { return match(t, " " a "=\"[^\"]*\"") ? unesc(substr(t, RSTART + length(a) + 3, RLENGTH - length(a) - 4)) : "" }
+    # Close the element at depth d; T holds all text so far, so its string value starts at st[d].
+    function shut(   v, k, a, j, p, pr) {
+        v = substr(T, st[d] + 1)
+        if (d > 2 && ln[d - 1] == "action" && ln[d - 2] == "keybind") {
+            if (!kid[d]) { j = ++nl[d - 1]; op[d - 1, j] = ln[d]; ov[d - 1, j] = norm(v) }
+            # <execute> is the pre-3.4 spelling of <command>
+            if ((ln[d] == "command" || ln[d] == "execute") && !hx[d - 1]) { ex[d - 1] = norm(v); hx[d - 1] = 1 }
+        }
+        if (ln[d] == "action" && ln[d - 1] == "keybind") {
+            k = kb[d - 1]; nm[k] = nm[k] " " an[d]
+            if (an[d] == "Execute") {
+                a = ex[d]; if (cm[k] == "") cm[k] = a
+                p = index(a, " "); pr = p ? substr(a, 1, p - 1) : a
+                j = substr(a, length(pr) + 1); sub(/.*\//, "", pr); a = pr j
+            } else {
                 # Leaf options only (desktop, menu, wrap...). A single one of the usual value
                 # options shows bare ("Desktop 2"); others show as name=value.
-                act=$name
-                nl=$(x "count($A/*[not(*)])")
-                l=1
-                while [ "$l" -le "$nl" ]; do
-                    L="($A/*[not(*)])[$l]"
-                    opt=$(x "local-name($L)") val=$(x "normalize-space($L)")
-                    case $nl:$opt in
-                    1:desktop | 1:menu | 1:direction | 1:to | 1:edge) act="$act $val" ;;
-                    *) act="$act $opt=$val" ;;
-                    esac
-                    l=$((l + 1))
-                done ;;
-            esac
-            acts=${acts:+$acts; }$act
-            a=$((a + 1))
+                a = an[d]
+                for (j = 1; j <= nl[d]; j++)
+                    a = a " " (nl[d] == 1 && op[d, j] ~ /^(desktop|menu|direction|to|edge)$/ ? ov[d, j] : op[d, j] "=" ov[d, j])
+            }
+            ac[k] = (ac[k] == "" ? "" : ac[k] "; ") a
+        }
+        d--
+    }
+    {
+        s = $0
+        while ((p = index(s, "<")) > 0) {
+            T = T unesc(substr(s, 1, p - 1)); s = substr(s, p)
+            if (substr(s, 1, 4) == "<!--") { s = substr(s, index(s, "-->") + 3); continue }
+            if (substr(s, 1, 2) == "<?") { s = substr(s, index(s, "?>") + 2); continue }
+            # C14N escapes " but not > inside attribute values
+            if (!match(s, /^<[^>"]*("[^"]*"[^>"]*)*>/)) break
+            t = substr(s, 1, RLENGTH); s = substr(s, RLENGTH + 1)
+            if (substr(t, 2, 1) == "/") { shut(); continue }
+            name = substr(t, 2); sub(/[ \t\n>].*/, "", name); sub(/.*:/, "", name)
+            kid[d] = 1; d++; ln[d] = name; st[d] = length(T); kid[d] = 0
+            if (name == "keybind") {
+                kb[d] = ++nk; key[nk] = attr(t, "key"); c = sep = ""
+                for (j = 1; j <= d; j++) if (ln[j] == "keybind") { c = c sep key[kb[j]]; sep = "\036" }
+                ch[nk] = c
+            }
+            if (name == "action" && ln[d - 1] == "keybind") { an[d] = attr(t, "name"); nl[d] = hx[d] = 0; ex[d] = "" }
+        }
+    }
+    END { for (k = 1; k <= nk; k++) printf "%s\037%s\037%s\037%s\n", ch[k], substr(nm[k], 2), cm[k], (ac[k] == "" ? "(chain)" : ac[k]) }' |
+        while IFS=$us read -r chain names cmd acts; do
+            key=
+            while :; do
+                raw=${chain%%"$rs"*}
+                key=${key:+$key then }$(human "$raw")
+                [ "$raw" = "$chain" ] && break
+                chain=${chain#*"$rs"}
+            done
+            printf '%s\t%s\t%s\n' "$(section "$raw" "$names" "$cmd")" "$key" "$acts"
         done
-        printf '%s\t%s\t%s\n' "$(section "$raw" "${names# }" "$cmd")" "$key" "${acts:-(chain)}"
-        i=$((i + 1))
-    done
 }
 
 # Sections as blocks: a short block stacks under the previous one when the pair is at most 1.5x
