@@ -208,6 +208,6 @@ w=$(printf '%s\n' "$body" | awk '{ if (length > m) m = length } END { print m + 
 h=$(printf '%s\n' "$body" | wc -l)
 # Colours and font come from the kitty config (Homestead's /etc/xdg/kitty/homestead.conf).
 exec kitty --class homestead-keys --title KEYBINDS \
-    -o hide_window_decorations=yes -o background_opacity=0.85 -o remember_window_size=no \
+    -o hide_window_decorations=yes -o background_opacity=0.97 -o remember_window_size=no \
     -o initial_window_width="${w}c" -o initial_window_height="$((h + 6))c" \
     -o confirm_os_window_close=0 "$0" --show "$rc"
