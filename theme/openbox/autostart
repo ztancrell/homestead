@@ -26,7 +26,8 @@ xss-lock --transfer-sleep-lock -- /usr/share/homestead/scripts/lock.sh &
 bash /usr/share/homestead/scripts/device-monitor.sh >/dev/null 2>&1 &
 
 # compositor (fastcompmgr-homestead)
-/usr/bin/fastcompmgr &
+# --unredir-*: a full-screen game skips the compositor; dunst popups (top-right, theme/dunst) still show over it
+/usr/bin/fastcompmgr --unredir-fullscreen --unredir-allow-zone 620x360-0+40 &
 sleep 1
 
 # wallpaper (FIXED: removed trailing '>')
