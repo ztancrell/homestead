@@ -40,7 +40,7 @@ components used to be built here and installed by hand into `/usr/local` (`--pre
 
 - Display manager: `ly` starts `/usr/bin/X` (`x_cmd` in `/etc/ly/config.ini`).
 - `openbox --startup` runs `~/.config/openbox/autostart`, which launches
-  `/usr/bin/fastcompmgr --refresh-rate 100` and
+  `/usr/bin/fastcompmgr --refresh-rate 100 --unredir-fullscreen --unredir-allow-zone 620x360-0+40` and
   `tint2 -c ~/.config/tint2/homestead.tint2rc`.
 - Everything in `/usr/bin` is the homestead build; the stock packages are not installed.
 
