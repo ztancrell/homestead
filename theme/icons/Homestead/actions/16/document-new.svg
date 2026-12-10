@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- page with text lines and a green plus badge -->
+  <path fill="#737c91" d="M2 2h8l3 3v11h-11z"/>
+  <path fill="#1a1a1a" d="M1 1h8l3 3v11h-11z"/>
+  <path fill="#d9deed" d="M1 1h7l3 3v10h-10z"/>
+  <path fill="#c3c8d5" d="M8 1v3h3z"/>
+  <rect fill="#737c91" x="8" y="1" width="1" height="4"/>
+  <rect fill="#737c91" x="8" y="4" width="4" height="1"/>
+  <rect fill="#ffffff" x="1" y="1" width="7" height="1"/>
+  <rect fill="#ffffff" x="1" y="1" width="1" height="13"/>
+  <rect fill="#737c91" x="3" y="5" width="5" height="1"/>
+  <rect fill="#737c91" x="3" y="7" width="7" height="1"/>
+  <rect fill="#737c91" x="3" y="9" width="5" height="1"/>
+  <rect fill="#1a1a1a" x="11" y="8" width="4" height="8"/>
+  <rect fill="#1a1a1a" x="8" y="11" width="8" height="4"/>
+  <rect fill="#288928" x="12" y="9" width="2" height="6"/>
+  <rect fill="#288928" x="9" y="12" width="6" height="2"/>
+</svg>

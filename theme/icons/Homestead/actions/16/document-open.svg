@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- open folder: magenta tab, pale back plate, a page, slanted periwinkle front -->
+  <rect fill="#1a1a1a" x="1" y="1" width="6" height="2"/>
+  <rect fill="#b24f86" x="1" y="1" width="5" height="2"/>
+  <rect fill="#737c91" x="2" y="4" width="14" height="11"/>
+  <rect fill="#1a1a1a" x="1" y="3" width="14" height="11"/>
+  <rect fill="#d9deed" x="1" y="3" width="13" height="10"/>
+  <rect fill="#1a1a1a" x="4" y="5" width="9" height="6"/>
+  <rect fill="#ffffff" x="4" y="5" width="8" height="5"/>
+  <rect fill="#737c91" x="5" y="7" width="6" height="1"/>
+  <path fill="#737c91" d="M3 9h13l-3 7H1z"/>
+  <path fill="#1a1a1a" d="M3 8h13l-3 7H0z"/>
+  <path fill="#c1cced" d="M3.4 8h11.1l-2.6 6H1.2z"/>
+  <rect fill="#ffffff" x="3" y="8" width="12" height="1"/>
+</svg>

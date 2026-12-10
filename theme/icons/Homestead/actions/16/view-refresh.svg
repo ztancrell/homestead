@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- two periwinkle arrows chasing round a circle -->
+  <g transform="translate(.5 .5)">
+  <g transform="translate(1 1)">
+  <path fill="none" stroke="#737c91" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" d="M5.6 4.3A4.5 4.5 0 0 1 12.5 8"/>
+  <path fill="#737c91" d="M9.2 7h6.6L12.5 11.8z"/>
+  <g transform="rotate(180 8 8)">
+  <path fill="none" stroke="#737c91" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" d="M5.6 4.3A4.5 4.5 0 0 1 12.5 8"/>
+  <path fill="#737c91" d="M9.2 7h6.6L12.5 11.8z"/>
+  </g>
+  </g>
+  <path fill="none" stroke="#1a1a1a" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" d="M5.6 4.3A4.5 4.5 0 0 1 12.5 8"/>
+  <path fill="#1a1a1a" d="M9.2 7h6.6L12.5 11.8z"/>
+  <g transform="rotate(180 8 8)">
+  <path fill="none" stroke="#1a1a1a" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" d="M5.6 4.3A4.5 4.5 0 0 1 12.5 8"/>
+  <path fill="#1a1a1a" d="M9.2 7h6.6L12.5 11.8z"/>
+  </g>
+  <path fill="none" stroke="#c1cced" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round" d="M5.9 4.6A4.5 4.5 0 0 1 12.5 8"/>
+  <path fill="#c1cced" d="M10.7 7.8h3.6L12.5 10.3z"/>
+  <g transform="rotate(180 8 8)">
+  <path fill="none" stroke="#c1cced" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round" d="M5.9 4.6A4.5 4.5 0 0 1 12.5 8"/>
+  <path fill="#c1cced" d="M10.7 7.8h3.6L12.5 10.3z"/>
+  </g>
+  </g>
+</svg>

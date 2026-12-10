@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- pale page under a periwinkle tab, green plus badge -->
+  <rect fill="#1a1a1a" x="1" y="1" width="7" height="3"/>
+  <rect fill="#c1cced" x="1" y="1" width="6" height="2"/>
+  <rect fill="#ffffff" x="1" y="1" width="6" height="1"/>
+  <rect fill="#737c91" x="2" y="4" width="13" height="11"/>
+  <rect fill="#1a1a1a" x="1" y="3" width="13" height="11"/>
+  <rect fill="#d9deed" x="1" y="3" width="12" height="10"/>
+  <rect fill="#ffffff" x="1" y="3" width="13" height="1"/>
+  <rect fill="#ffffff" x="1" y="3" width="1" height="11"/>
+  <rect fill="#c1cced" x="1" y="3" width="12" height="1"/>
+  <rect fill="#737c91" x="3" y="6" width="5" height="1"/>
+  <rect fill="#737c91" x="3" y="8" width="4" height="1"/>
+  <rect fill="#1a1a1a" x="11" y="8" width="4" height="8"/>
+  <rect fill="#1a1a1a" x="8" y="11" width="8" height="4"/>
+  <rect fill="#288928" x="12" y="9" width="2" height="6"/>
+  <rect fill="#288928" x="9" y="12" width="6" height="2"/>
+</svg>

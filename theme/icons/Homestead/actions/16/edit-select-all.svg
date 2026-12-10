@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- white-and-dark marching-ants frame around a periwinkle block of text -->
+  <rect fill="none" stroke="#1a1a1a" x="0.5" y="0.5" width="15" height="15"/>
+  <rect fill="none" stroke="#ffffff" stroke-dasharray="2 2" x="0.5" y="0.5" width="15" height="15"/>
+  <rect fill="#737c91" x="4" y="4" width="9" height="9"/>
+  <rect fill="#1a1a1a" x="3" y="3" width="9" height="9"/>
+  <rect fill="#c1cced" x="3" y="3" width="8" height="8"/>
+  <rect fill="#ffffff" x="3" y="3" width="9" height="1"/>
+  <rect fill="#ffffff" x="3" y="3" width="1" height="9"/>
+  <rect fill="#737c91" x="5" y="5" width="5" height="1"/>
+  <rect fill="#737c91" x="5" y="7" width="5" height="1"/>
+  <rect fill="#737c91" x="5" y="9" width="3" height="1"/>
+</svg>

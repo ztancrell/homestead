@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- two pages, the copy in front -->
+  <path fill="#737c91" d="M2 2h6l3 3v8h-9z"/>
+  <path fill="#1a1a1a" d="M1 1h6l3 3v8h-9z"/>
+  <path fill="#d9deed" d="M1 1h5l3 3v7h-8z"/>
+  <path fill="#c3c8d5" d="M6 1v3h3z"/>
+  <rect fill="#737c91" x="6" y="1" width="1" height="4"/>
+  <rect fill="#737c91" x="6" y="4" width="4" height="1"/>
+  <rect fill="#ffffff" x="1" y="1" width="5" height="1"/>
+  <rect fill="#ffffff" x="1" y="1" width="1" height="10"/>
+  <rect fill="#737c91" x="3" y="5" width="4" height="1"/>
+  <rect fill="#737c91" x="3" y="7" width="5" height="1"/>
+  <path fill="#737c91" d="M7 5h6l3 3v8h-9z"/>
+  <path fill="#1a1a1a" d="M6 4h6l3 3v8h-9z"/>
+  <path fill="#d9deed" d="M6 4h5l3 3v7h-8z"/>
+  <path fill="#c3c8d5" d="M11 4v3h3z"/>
+  <rect fill="#737c91" x="11" y="4" width="1" height="4"/>
+  <rect fill="#737c91" x="11" y="7" width="4" height="1"/>
+  <rect fill="#ffffff" x="6" y="4" width="5" height="1"/>
+  <rect fill="#ffffff" x="6" y="4" width="1" height="10"/>
+  <rect fill="#737c91" x="8" y="8" width="4" height="1"/>
+  <rect fill="#737c91" x="8" y="10" width="5" height="1"/>
+  <rect fill="#737c91" x="8" y="12" width="4" height="1"/>
+</svg>

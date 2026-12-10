@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- page listing three properties: slate bullets and lines -->
+  <path fill="#737c91" d="M3 2h8l3 3v11h-11z"/>
+  <path fill="#1a1a1a" d="M2 1h8l3 3v11h-11z"/>
+  <path fill="#d9deed" d="M2 1h7l3 3v10h-10z"/>
+  <path fill="#c3c8d5" d="M9 1v3h3z"/>
+  <rect fill="#737c91" x="9" y="1" width="1" height="4"/>
+  <rect fill="#737c91" x="9" y="4" width="4" height="1"/>
+  <rect fill="#ffffff" x="2" y="1" width="7" height="1"/>
+  <rect fill="#ffffff" x="2" y="1" width="1" height="13"/>
+  <rect fill="#737c91" x="4" y="5" width="2" height="2"/>
+  <rect fill="#737c91" x="7" y="5" width="4" height="1"/>
+  <rect fill="#737c91" x="4" y="8" width="2" height="2"/>
+  <rect fill="#737c91" x="7" y="8" width="4" height="1"/>
+  <rect fill="#737c91" x="4" y="11" width="2" height="2"/>
+  <rect fill="#737c91" x="7" y="11" width="4" height="1"/>
+</svg>
