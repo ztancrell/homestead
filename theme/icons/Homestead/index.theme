@@ -1,5 +1,24 @@
 [Icon Theme]
 Name=Homestead
-Comment=Homestead icons, inheriting Papirus-Dark
-Inherits=Papirus-Dark,hicolor
-Directories=
+Comment=Homestead icons in the Commonality Sol style, inheriting CommSol, then Breeze
+Inherits=CommSol,breeze,hicolor
+Directories=status/22,devices/48,mimetypes/64
+
+[status/22]
+Size=22
+Context=Status
+Type=Fixed
+
+[devices/48]
+Size=48
+Context=Devices
+Type=Scalable
+MinSize=32
+MaxSize=256
+
+[mimetypes/64]
+Size=64
+Context=MimeTypes
+Type=Scalable
+MinSize=48
+MaxSize=256
