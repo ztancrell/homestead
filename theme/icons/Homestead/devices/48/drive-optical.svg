@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- optical drive, front view: disc tray, eject mark, magenta LED -->
+  <rect fill="#737c91" x="6" y="15" width="41" height="22"/>
+  <rect fill="#2f3239" x="3" y="12" width="41" height="22"/>
+  <rect fill="#c1cced" x="3" y="12" width="40" height="21"/>
+  <rect fill="#ffffff" x="3" y="12" width="41" height="1"/>
+  <rect fill="#ffffff" x="3" y="12" width="1" height="22"/>
+  <rect fill="#737c91" x="7" y="18" width="28" height="3"/>
+  <rect fill="#ffffff" x="7" y="21" width="28" height="1"/>
+  <path fill="#737c91" d="M34 27h8l-4-4z"/>
+  <rect fill="#737c91" x="34" y="28" width="8" height="2"/>
+  <rect fill="#b24f86" x="7" y="28" width="4" height="2"/>
+</svg>

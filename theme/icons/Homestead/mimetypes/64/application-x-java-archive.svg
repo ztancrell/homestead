@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- page with folded corner, steaming cup on a saucer (Java archive) -->
+  <path fill="#d9deed" d="M10 3h32l12 12v46H10z"/>
+  <path fill="#c3c8d5" d="M42 3v12h12z"/>
+  <g transform="translate(2,2)"><rect fill="#c1cced" x="18" y="30" width="20" height="16"/><path fill="none" stroke="#c1cced" stroke-width="3" d="M38 33.5h4.5v8H38"/><rect fill="#c1cced" x="14" y="47" width="30" height="3"/><path fill="none" stroke="#c1cced" stroke-width="2" d="M23 26q-2-3 0-5t0-5M31 26q-2-3 0-5t0-5"/></g>
+  <rect fill="#737c91" x="18" y="30" width="20" height="16"/>
+  <path fill="none" stroke="#737c91" stroke-width="3" d="M38 33.5h4.5v8H38"/>
+  <rect fill="#737c91" x="14" y="47" width="30" height="3"/>
+  <path fill="none" stroke="#737c91" stroke-width="2" d="M23 26q-2-3 0-5t0-5M31 26q-2-3 0-5t0-5"/>
+  <rect fill="#c1cced" x="20" y="31" width="16" height="2"/>
+</svg>

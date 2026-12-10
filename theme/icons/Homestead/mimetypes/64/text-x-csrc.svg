@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- page with folded corner, letter C (C source) -->
+  <path fill="#d9deed" d="M10 3h32l12 12v46H10z"/>
+  <path fill="#c3c8d5" d="M42 3v12h12z"/>
+  <g transform="translate(2,2)"><path fill="none" stroke="#c1cced" stroke-width="5" d="M39 26a12 12 0 1 0 0 20"/></g>
+  <path fill="none" stroke="#737c91" stroke-width="5" d="M39 26a12 12 0 1 0 0 20"/>
+</svg>

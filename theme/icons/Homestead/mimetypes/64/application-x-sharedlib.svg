@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- page with folded corner, books on a shelf (a shared library) -->
+  <path fill="#d9deed" d="M10 3h32l12 12v46H10z"/>
+  <path fill="#c3c8d5" d="M42 3v12h12z"/>
+  <rect fill="#c1cced" x="15" y="48" width="38" height="3"/>
+  <rect fill="#737c91" x="13" y="46" width="38" height="3"/>
+  <rect fill="#2f3239" x="17" y="23" width="7" height="24"/>
+  <rect fill="#c1cced" x="16" y="22" width="7" height="24"/>
+  <rect fill="#ffffff" x="16" y="22" width="1" height="24"/>
+  <rect fill="#737c91" x="18" y="26" width="4" height="2"/>
+  <rect fill="#2f3239" x="25" y="27" width="6" height="20"/>
+  <rect fill="#737c91" x="24" y="26" width="6" height="20"/>
+  <rect fill="#ffffff" x="24" y="26" width="1" height="20"/>
+  <rect fill="#d9deed" x="26" y="30" width="3" height="2"/>
+  <rect fill="#2f3239" x="32" y="20" width="7" height="27"/>
+  <rect fill="#c1cced" x="31" y="19" width="7" height="27"/>
+  <rect fill="#ffffff" x="31" y="19" width="1" height="27"/>
+  <rect fill="#737c91" x="33" y="23" width="4" height="2"/>
+  <rect fill="#2f3239" x="40" y="25" width="6" height="22"/>
+  <rect fill="#b24f86" x="39" y="24" width="6" height="22"/>
+  <rect fill="#ffffff" x="39" y="24" width="1" height="22"/>
+  <rect fill="#d9deed" x="41" y="28" width="3" height="2"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- memory card: clipped corner, contacts, label -->
+  <path fill="#737c91" d="M4 2h7l3 3v11H4z"/>
+  <path fill="#1a1a1a" d="M3 1h7l3 3v11H3z"/>
+  <path fill="#c1cced" d="M3 1h7l2 2.5V14H3z"/>
+  <rect fill="#ffffff" x="3" y="1" width="7" height="1"/>
+  <rect fill="#ffffff" x="3" y="1" width="1" height="14"/>
+  <rect fill="#737c91" x="5" y="2" width="1" height="3"/>
+  <rect fill="#737c91" x="7" y="2" width="1" height="3"/>
+  <rect fill="#737c91" x="9" y="2" width="1" height="3"/>
+  <rect fill="#d9deed" x="5" y="8" width="6" height="5"/>
+  <rect fill="#737c91" x="6" y="10" width="4" height="1"/>
+</svg>

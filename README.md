@@ -71,8 +71,9 @@ and runs nothing without it. The `environment` sets `QT_QPA_PLATFORMTHEME=gtk3` 
 `/etc/xdg/kdeglobals`, which repeats the `Homestead` colour scheme's colours (KDE apps read them
 from kdeglobals, not from the scheme file).
 The `Homestead` icon theme (`theme/icons/Homestead`) holds original icons drawn in the style of the
-hand-drawn Commonality Sol theme, for names Commonality Sol lacks (tray volume, network and battery
-icons first). It inherits `CommSol`, then `breeze` as the last resort, then `hicolor`, and the dunst
+hand-drawn Commonality Sol theme, for names Commonality Sol lacks: tray volume, network and battery
+icons; Thunar's drive and media icons, drawn separately at 16 px (sidebar) and 48 px; and common file
+types at 64 px. It inherits `CommSol`, then `breeze` as the last resort, then `hicolor`, and the dunst
 drop-in looks icons up in the same order. `CommSol` is not packaged: it is expected installed by hand
 in `~/.local/share/icons/CommSol`. `theme/tests/homestead-icons.py` prints which file each Homestead
 icon name resolves to and checks the fallback order.

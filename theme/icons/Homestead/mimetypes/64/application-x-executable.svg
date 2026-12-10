@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- page with folded corner, gear (a program) -->
+  <path fill="#d9deed" d="M10 3h32l12 12v46H10z"/>
+  <path fill="#c3c8d5" d="M42 3v12h12z"/>
+  <g transform="translate(2,2)"><g fill="#c1cced"><rect x="29" y="21" width="6" height="6" transform="rotate(0 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(45 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(90 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(135 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(180 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(225 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(270 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(315 32 36)"/><circle cx="32" cy="36" r="10"/></g></g>
+  <g fill="#737c91"><rect x="29" y="21" width="6" height="6" transform="rotate(0 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(45 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(90 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(135 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(180 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(225 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(270 32 36)"/><rect x="29" y="21" width="6" height="6" transform="rotate(315 32 36)"/><circle cx="32" cy="36" r="10"/></g>
+  <circle fill="#c1cced" cx="32" cy="36" r="6"/>
+  <circle fill="#d9deed" cx="32" cy="36" r="3"/>
+</svg>
