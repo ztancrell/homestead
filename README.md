@@ -81,7 +81,8 @@ The `Homestead` icon theme (`theme/icons/Homestead`) holds original icons drawn 
 hand-drawn Commonality Sol theme, for names Commonality Sol lacks: tray volume, network and battery
 icons; Thunar's drive and media icons, drawn separately at 16 px (sidebar) and 48 px; the Thunar sidebar
 icons Commonality Sol lacks, at 16 px (computer, recent, network, remote folder) and the trash, whose Commonality Sol
-drawing is too dark on a dark background; and common file
+drawing is too dark on a dark background; common menu and toolbar actions at 16 px (new, open,
+save, print, cut, copy, paste, undo, find, refresh and others) and the dialog icons at 48 px; and common file
 types at 64 px. It inherits `CommSol`, then `breeze` as the last resort, then `hicolor`, and the dunst
 drop-in looks icons up in the same order. `CommSol` is not packaged: it is expected installed by hand
 in `~/.local/share/icons/CommSol`. `theme/tests/homestead-icons.py` prints which file each Homestead

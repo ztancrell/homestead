@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- periwinkle hooked arrow pointing forward (right); mirror of edit-undo -->
+  <g transform="translate(1 1)">
+  <g transform="matrix(-1 0 0 1 15 0)">
+  <path fill="none" stroke="#737c91" stroke-width="4" stroke-linecap="butt" stroke-linejoin="round" d="M13 16V9.5a4 4 0 0 0-4-4H5"/>
+  <path fill="#737c91" d="M0 5.5L6 0v11z"/>
+  </g>
+  </g>
+  <g transform="matrix(-1 0 0 1 15 0)">
+  <path fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="butt" stroke-linejoin="round" d="M13 16V9.5a4 4 0 0 0-4-4H5"/>
+  <path fill="#1a1a1a" d="M0 5.5L6 0v11z"/>
+  <path fill="none" stroke="#c1cced" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" d="M13 15V9.5a4 4 0 0 0-4-4H5"/>
+  <path fill="#c1cced" d="M1.6 5.5L5 2.4v6.2z"/>
+  <rect fill="#ffffff" x="4" y="4.5" width="5" height="1"/>
+  </g>
+</svg>

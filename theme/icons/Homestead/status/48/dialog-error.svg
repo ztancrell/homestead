@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- red round button with a light rim and a white X -->
+  <circle fill="#737c91" cx="25.5" cy="25.5" r="21"/>
+  <circle fill="#1a1a1a" cx="23.5" cy="23.5" r="21"/>
+  <circle fill="#f2f2f2" cx="23.5" cy="23.5" r="19"/>
+  <circle fill="#de4141" cx="23.5" cy="23.5" r="16"/>
+  <path fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M12 23.5a11.5 11.5 0 0 1 11.5-11.5"/>
+  <path fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="butt" stroke-linejoin="round" d="M16 16l15 15M31 16L16 31"/>
+</svg>

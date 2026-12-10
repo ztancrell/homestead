@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- floppy: periwinkle case, pale shutter, white label -->
+  <rect fill="#737c91" x="2" y="2" width="14" height="14"/>
+  <rect fill="#1a1a1a" x="1" y="1" width="14" height="14"/>
+  <rect fill="#c1cced" x="1" y="1" width="13" height="13"/>
+  <rect fill="#ffffff" x="1" y="1" width="14" height="1"/>
+  <rect fill="#ffffff" x="1" y="1" width="1" height="14"/>
+  <rect fill="#1a1a1a" x="4" y="1" width="8" height="5"/>
+  <rect fill="#d9deed" x="4" y="1" width="7" height="4"/>
+  <rect fill="#737c91" x="9" y="2" width="2" height="2"/>
+  <rect fill="#1a1a1a" x="3" y="9" width="10" height="6"/>
+  <rect fill="#ffffff" x="3" y="9" width="9" height="5"/>
+  <rect fill="#737c91" x="4" y="11" width="7" height="1"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- door with a white arrow leaving through it -->
+  <rect fill="#737c91" x="2" y="2" width="8" height="14"/>
+  <rect fill="#1a1a1a" x="1" y="1" width="8" height="14"/>
+  <rect fill="#c1cced" x="1" y="1" width="7" height="13"/>
+  <rect fill="#ffffff" x="1" y="1" width="8" height="1"/>
+  <rect fill="#ffffff" x="1" y="1" width="1" height="14"/>
+  <rect fill="#737c91" x="3" y="3" width="4" height="10"/>
+  <rect fill="#d9deed" x="3" y="3" width="3" height="9"/>
+  <rect fill="#b24f86" x="5" y="8" width="1" height="1"/>
+  <path fill="#737c91" d="M8 8h4V5l4.5 4.5L12 14v-3H8z"/>
+  <path fill="#1a1a1a" d="M7 7h4V4l4.5 4.5L11 13v-3H7z"/>
+  <path fill="#ffffff" d="M8 8h4V6.4l2.1 2.1L12 10.6V9H8z"/>
+</svg>

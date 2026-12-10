@@ -2,10 +2,15 @@
 Name=Homestead
 Comment=Homestead icons in the Commonality Sol style, inheriting CommSol, then Breeze
 Inherits=CommSol,breeze,hicolor
-Directories=status/22,places/16,actions/16,devices/16,devices/48,mimetypes/64
+Directories=status/22,status/48,places/16,actions/16,devices/16,devices/48,mimetypes/64
 
 [status/22]
 Size=22
+Context=Status
+Type=Fixed
+
+[status/48]
+Size=48
 Context=Status
 Type=Fixed
 
