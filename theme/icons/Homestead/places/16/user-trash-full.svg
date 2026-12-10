@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- open bin with crumpled papers over the rim -->
+  <rect fill="#737c91" x="4" y="5" width="10" height="11"/>
+  <rect fill="#1a1a1a" x="3" y="4" width="10" height="11"/>
+  <rect fill="#c1cced" x="3" y="4" width="9" height="10"/>
+  <rect fill="#ffffff" x="3" y="4" width="10" height="1"/>
+  <rect fill="#ffffff" x="3" y="4" width="1" height="11"/>
+  <rect fill="#737c91" x="5" y="6" width="1" height="7"/>
+  <rect fill="#737c91" x="7" y="6" width="1" height="7"/>
+  <rect fill="#737c91" x="9" y="6" width="1" height="7"/>
+  <circle fill="#1a1a1a" cx="6" cy="3.2" r="2.8"/>
+  <circle fill="#ffffff" cx="5.7" cy="2.9" r="2.2"/>
+  <circle fill="#1a1a1a" cx="10.6" cy="3.4" r="2.4"/>
+  <circle fill="#d9deed" cx="10.3" cy="3.1" r="1.8"/>
+  <rect fill="#737c91" x="5" y="3" width="2" height="1"/>
+  <rect fill="#1a1a1a" x="2" y="4" width="12" height="1"/>
+</svg>
