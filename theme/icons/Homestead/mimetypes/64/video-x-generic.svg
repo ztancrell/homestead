@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- page with folded corner, film frame with sprocket rows and a play mark -->
+  <path fill="#d9deed" d="M10 3h32l12 12v46H10z"/>
+  <path fill="#c3c8d5" d="M42 3v12h12z"/>
+  <rect fill="#737c91" x="15" y="22" width="34" height="26"/>
+  <g fill="#d9deed">
+    <rect x="17" y="24" width="2" height="2"/><rect x="17" y="29" width="2" height="2"/>
+    <rect x="17" y="34" width="2" height="2"/><rect x="17" y="39" width="2" height="2"/>
+    <rect x="17" y="44" width="2" height="2"/>
+    <rect x="45" y="24" width="2" height="2"/><rect x="45" y="29" width="2" height="2"/>
+    <rect x="45" y="34" width="2" height="2"/><rect x="45" y="39" width="2" height="2"/>
+    <rect x="45" y="44" width="2" height="2"/>
+  </g>
+  <rect fill="#c1cced" x="21" y="24" width="22" height="22"/>
+  <path fill="#737c91" d="M29 29v12l10-6z" transform="translate(1,1)"/>
+  <path fill="#ffffff" d="M28 28v12l10-6z"/>
+</svg>
