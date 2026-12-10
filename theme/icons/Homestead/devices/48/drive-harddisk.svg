@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- hard drive, top view: bevelled case, screws, platter with hub, head arm, magenta activity tick -->
+  <rect fill="#737c91" x="9" y="7" width="36" height="39"/>
+  <rect fill="#2f3239" x="6" y="4" width="36" height="39"/>
+  <rect fill="#c1cced" x="6" y="4" width="35" height="38"/>
+  <rect fill="#ffffff" x="6" y="4" width="36" height="1"/>
+  <rect fill="#ffffff" x="6" y="4" width="1" height="39"/>
+  <rect fill="#737c91" x="8" y="6" width="2" height="2"/>
+  <rect fill="#737c91" x="8" y="39" width="2" height="2"/>
+  <rect fill="#737c91" x="38" y="6" width="2" height="2"/>
+  <rect fill="#737c91" x="38" y="39" width="2" height="2"/>
+  <circle fill="#737c91" cx="24" cy="21" r="14"/>
+  <circle fill="#d9deed" cx="23" cy="20" r="14"/>
+  <circle fill="none" stroke="#c9c9c9" cx="23" cy="20" r="9.5"/>
+  <circle fill="#737c91" cx="23" cy="20" r="3.5"/>
+  <rect fill="#ffffff" x="22" y="19" width="1" height="1"/>
+  <path fill="none" stroke="#737c91" stroke-width="3.5" stroke-linecap="round" d="M37 38L29 26"/>
+  <path fill="none" stroke="#2f3239" stroke-width="3.5" stroke-linecap="round" d="M36 37L28 25"/>
+  <circle fill="#737c91" cx="36" cy="37" r="3"/>
+  <rect fill="#b24f86" x="10" y="39" width="6" height="1"/>
+</svg>

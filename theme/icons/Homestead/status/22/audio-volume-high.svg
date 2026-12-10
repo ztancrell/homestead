@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+  <!-- speaker with 3 of 3 sound waves -->
+  <path fill="#737c91" d="M3 9h3l5-4v14l-5-4H3z"/><path fill="#ffffff" d="M2 8h3l5-4v14l-5-4H2z"/><rect fill="#c1cced" x="3" y="9" width="2" height="4"/>
+  <path fill="none" stroke="#737c91" stroke-width="1.5" d="M12.5 8.5q1.8 2.5 0 5M15 6.5q3 4.5 0 9M17.5 4.5q4.2 6.5 0 13"/>
+</svg>
