@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- page with folded corner, key (PGP keys) -->
+  <path fill="#d9deed" d="M10 3h32l12 12v46H10z"/>
+  <path fill="#c3c8d5" d="M42 3v12h12z"/>
+  <g transform="translate(2,2)"><circle fill="none" stroke="#c1cced" stroke-width="4" cx="22" cy="36" r="7"/><rect fill="#c1cced" x="29" y="34" width="20" height="4"/><rect fill="#c1cced" x="41" y="38" width="3" height="6"/><rect fill="#c1cced" x="46" y="38" width="3" height="5"/></g>
+  <circle fill="none" stroke="#737c91" stroke-width="4" cx="22" cy="36" r="7"/>
+  <rect fill="#737c91" x="29" y="34" width="20" height="4"/>
+  <rect fill="#737c91" x="41" y="38" width="3" height="6"/>
+  <rect fill="#737c91" x="46" y="38" width="3" height="5"/>
+  <rect fill="#b24f86" x="21" y="35" width="2" height="2"/>
+</svg>

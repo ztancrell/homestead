@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- solid-state drive: board with three chips, label line, magenta LED -->
+  <rect fill="#737c91" x="7" y="11" width="38" height="30"/>
+  <rect fill="#2f3239" x="4" y="8" width="38" height="30"/>
+  <rect fill="#c1cced" x="4" y="8" width="37" height="29"/>
+  <rect fill="#ffffff" x="4" y="8" width="38" height="1"/>
+  <rect fill="#ffffff" x="4" y="8" width="1" height="30"/>
+  <rect fill="#737c91" x="9" y="14" width="8" height="12"/>
+  <rect fill="#d9deed" x="10" y="15" width="6" height="1"/>
+  <rect fill="#737c91" x="20" y="14" width="8" height="12"/>
+  <rect fill="#d9deed" x="21" y="15" width="6" height="1"/>
+  <rect fill="#737c91" x="31" y="14" width="8" height="12"/>
+  <rect fill="#d9deed" x="32" y="15" width="6" height="1"/>
+  <rect fill="#737c91" x="9" y="31" width="18" height="2"/>
+  <rect fill="#b24f86" x="35" y="31" width="3" height="2"/>
+</svg>

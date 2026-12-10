@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- optical disc: grey ring, periwinkle hub, slate hole, white glint -->
+  <circle fill="#737c91" cx="26" cy="26" r="20"/>
+  <circle fill="#d9deed" cx="23" cy="23" r="20"/>
+  <circle fill="none" stroke="#c9c9c9" stroke-width="1.5" cx="23" cy="23" r="14"/>
+  <circle fill="#c1cced" cx="23" cy="23" r="8"/>
+  <circle fill="#737c91" cx="23" cy="23" r="3.5"/>
+  <path fill="none" stroke="#ffffff" stroke-width="2" d="M6 23a17 17 0 0 1 17-17"/>
+</svg>

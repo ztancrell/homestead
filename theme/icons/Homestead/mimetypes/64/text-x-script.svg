@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- page with folded corner, indented code lines with a magenta cursor (scripts, JavaScript) -->
+  <path fill="#d9deed" d="M10 3h32l12 12v46H10z"/>
+  <path fill="#c3c8d5" d="M42 3v12h12z"/>
+  <g transform="translate(2,2)"><rect fill="#c1cced" x="15" y="20" width="14" height="2"/><rect fill="#c1cced" x="15" y="25" width="10" height="2"/><rect fill="#c1cced" x="20" y="30" width="18" height="2"/><rect fill="#c1cced" x="20" y="35" width="12" height="2"/><rect fill="#c1cced" x="25" y="40" width="16" height="2"/><rect fill="#c1cced" x="20" y="45" width="8" height="2"/><rect fill="#c1cced" x="15" y="50" width="6" height="2"/></g>
+  <rect fill="#737c91" x="15" y="20" width="14" height="2"/>
+  <rect fill="#737c91" x="15" y="25" width="10" height="2"/>
+  <rect fill="#737c91" x="20" y="30" width="18" height="2"/>
+  <rect fill="#737c91" x="20" y="35" width="12" height="2"/>
+  <rect fill="#737c91" x="25" y="40" width="16" height="2"/>
+  <rect fill="#737c91" x="20" y="45" width="8" height="2"/>
+  <rect fill="#737c91" x="15" y="50" width="6" height="2"/>
+  <rect fill="#b24f86" x="23" y="50" width="3" height="2"/>
+</svg>
