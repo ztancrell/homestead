@@ -4,6 +4,8 @@ file, a name only CommSol has falls back to CommSol, and a name CommSol lacks fa
 Two fallback checks follow what Thunar asks for: drive-harddisk-system at 16 px drops its last -suffix
 to Homestead's 16 px drive-harddisk, and a MIME type's GIO icon (text/javascript) reaches Homestead's
 generic text-x-script, ahead of breeze's own text-javascript.
+Thunar's sidebar icons CommSol lacks (computer, network-workgroup) reach Homestead's 16 px drawings, not
+breeze; names CommSol has (folder) stay CommSol's.
 Search path: this repo's theme/icons, then ~/.local/share/icons (CommSol), then /usr/share/icons.
 Run: python3 theme/tests/homestead-icons.py"""
 import os, sys
@@ -38,7 +40,9 @@ for d, _, files in os.walk(HOME):
             checks.append((f[:-4], size, HOME, 0))
 checks += [("folder", 22, COMMSOL, 0), ("edit-copy", 22, "/usr/share/icons/breeze", 0),
            ("drive-harddisk-system", 16, f"{HOME}/devices/16/drive-harddisk.svg", Gtk.IconLookupFlags.GENERIC_FALLBACK),
-           ("text/javascript", 64, f"{HOME}/mimetypes/64/text-x-script.svg", 0)]
+           ("text/javascript", 64, f"{HOME}/mimetypes/64/text-x-script.svg", 0),
+           ("computer", 16, f"{HOME}/devices/16/computer.svg", 0),
+           ("network-workgroup", 16, f"{HOME}/places/16/network-workgroup.svg", 0)]
 for name, size, want, flags in sorted(checks, key=lambda c: (c[2] != HOME, c[0])):
     got = lookup(name, size, flags)
     want = os.path.realpath(want)
