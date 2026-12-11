@@ -35,7 +35,8 @@ They are my `~/.config` files made machine-neutral: no monitor layout (xrandr), 
 redshift script, paths under `/usr/share/homestead`, `loginctl suspend`, and the cursor set by
 `XCURSOR_THEME` in the Openbox `environment`. Files in `~/.config` still override them.
 The autostart starts `xss-lock --transfer-sleep-lock -- /usr/share/homestead/scripts/lock.sh`:
-the screen locks (near-black `i3lock -n -c 0d0d0d`) before every suspend, including the sleep key's
+the screen locks (i3lock-color drawn as a fake terminal login: greeter with the real kernel and
+hostname, `Password:` and a thin input line) before every suspend, including the sleep key's
 `loginctl suspend`, on `loginctl lock-session`, and when the X screensaver starts (X's default:
 after 10 idle minutes). W-l and the screensaver key in `rc.xml` run the same `scripts/lock.sh`.
 It pauses dunst while locked, so notifications don't show over the lock screen, and resumes it

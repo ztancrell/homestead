@@ -13,8 +13,41 @@ trap 'exit 1' INT TERM
 
 dunstctl set-paused true >/dev/null 2>&1
 
+# The lock screen is a fake terminal login, drawn by i3lock-color (zpt-artix-desktop's i3lock): a
+# near-black screen with a greeter top-left (Artix banner with the real kernel and hostname, a
+# login line, "Last login" with the lock time, a `lock` command at a shell prompt), then
+# "Password:" (the clock option with a fixed time string) and a thin input line after it, which
+# turns firebrick while verifying and dark red on a wrong password, with "lock: Authentication
+# failure" below. The numbers were tuned by rendering in Xephyr.
+font=monospace
+size=18    # font size
+line=14    # px per text line
+x=40       # left margin
+y=60       # baseline of the first line
+user=$(id -un)
+host=$(uname -n)
+greeter="Artix Linux $(uname -r) ($host) (tty7)
+
+$host login: $user
+Last login: $(date '+%a %d %b %H:%M:%S') on tty7
+[$user@$host ~]\$ lock
+session locked"
+pw_y="y+$y+$((9 * line))"    # 9 greeter lines down: the Password: line
+
 # -n keeps i3lock in the foreground, so wait returns on unlock
-i3lock -n -c 0d0d0d &
+i3lock -n -c 0d0d0dff \
+  --greeter-text="$greeter" --greeter-font=$font --greeter-size=$size \
+  --greeter-color=b0b0b0ff --greeter-align=1 --greeter-pos="x+$x:y+$y" \
+  --clock --time-str="Password:" --date-str="" \
+  --time-font=$font --time-size=$size --time-color=e0e0e0ff --time-align=1 \
+  --time-pos="x+$x:$pw_y" \
+  --bar-indicator --indicator --bar-pos="x+$x+130:$pw_y+2" --bar-total-width=200 \
+  --bar-base-width=3 --bar-max-height=6 --bar-direction=1 \
+  --bar-color=2a2a2aff --ringver-color=b22222ff --ringwrong-color=8b0000ff \
+  --verif-text="" --noinput-text="" --lock-text="" \
+  --wrong-text="lock: Authentication failure" --wrong-font=$font --wrong-size=$size \
+  --wrong-color=b0b0b0ff --wrong-align=1 --wrong-pos="x+$x:$pw_y+$line" \
+  --modif-color=b22222ff &
 lock_pid=$!
 
 # xss-lock --transfer-sleep-lock passes its sleep-delay lock as fd $XSS_SLEEP_LOCK_FD; i3lock
