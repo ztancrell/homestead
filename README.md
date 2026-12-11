@@ -29,6 +29,7 @@ Each component is its own fork, tracked here as a git submodule.
 | `fastfetch/config.jsonc` | `/etc/xdg/fastfetch/` |
 | `kde/kdeglobals`, `kde/Homestead.colors` | `/etc/xdg/kdeglobals`, `/usr/share/color-schemes/` |
 | `sounds/`, `scripts/` | `/usr/share/homestead/` |
+| `pacman/homestead-ly-pam.hook` | `/usr/share/libalpm/hooks/` |
 | `../wallpapers/` | `/usr/share/backgrounds/homestead/` |
 
 They are my `~/.config` files made machine-neutral: no monitor layout (xrandr), Synergy or
@@ -41,6 +42,11 @@ hostname, `Password:` and a thin input line) before every suspend, including the
 after 10 idle minutes). W-l and the screensaver key in `rc.xml` run the same `scripts/lock.sh`.
 It pauses dunst while locked, so notifications don't show over the lock screen, and resumes it
 after unlock (dunst then shows the held notifications).
+The Login keyring (oo7) unlocks at login through ly's PAM file, `/etc/pam.d/ly`: a `pam_exec`
+line runs `scripts/oo7-wait-sock` just before `pam_oo7`'s session step, which waits for
+oo7-daemon's PAM socket (OpenRC starts oo7 in the background, so it may not be up yet). ly's
+upgrades overwrite that file, so the `pacman/homestead-ly-pam.hook` pacman hook runs
+`scripts/ly-pam-oo7` to put the line back; `theme/tests/ly-pam-oo7.sh` checks that script.
 The autostart starts tint2 with `$HOMESTEAD_TINT2RC` when it is set, and the `environment` keeps
 an `XCURSOR_SIZE` set before it (24 otherwise); zpt-artix's `homestead-hidpi` sets both.
 The volume, screen brightness and keyboard backlight keys in `rc.xml` run
