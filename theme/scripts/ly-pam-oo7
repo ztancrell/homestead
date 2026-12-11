@@ -1,0 +1,14 @@
+#!/bin/sh
+# Run by the homestead-ly-pam pacman hook. ly ships /etc/pam.d/ly without marking it as a config
+# file, so every ly upgrade overwrites it. This puts back the oo7-wait-sock line before pam_oo7's
+# session line, so the Login keyring keeps unlocking at login.
+# Usage: ly-pam-oo7 [pam-file]   (default /etc/pam.d/ly; the test passes a copy)
+f=${1:-/etc/pam.d/ly}
+line='session    optional     pam_exec.so quiet /usr/share/homestead/scripts/oo7-wait-sock'
+[ -f "$f" ] || exit 0
+grep -q 'oo7-wait-sock' "$f" && exit 0
+if ! grep -q '^-session[[:space:]].*pam_oo7\.so' "$f"; then
+	echo "ly-pam-oo7: no pam_oo7 session line in $f; not changed" >&2
+	exit 0
+fi
+sed -i "/^-session[[:space:]].*pam_oo7\.so/i $line" "$f"

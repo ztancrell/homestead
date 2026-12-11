@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run by pam_exec in /etc/pam.d/ly, just before pam_oo7's session step.
+# pam_openrc starts the user's OpenRC services (dbus, then oo7) in the background, so
+# oo7-daemon's PAM socket is not up yet when pam_oo7 tries to hand it the login password.
+# Wait for the socket so the Login keyring unlocks at login.
+# lean: fixed 5 s poll; upgrade path is OpenRC starting oo7 before the PAM session step.
+uid=$(id -u "$PAM_USER" 2>/dev/null) || exit 0
+i=0
+while [ ! -S "/run/user/$uid/oo7-pam.sock" ] && [ "$i" -lt 50 ]; do
+	sleep 0.1
+	i=$((i + 1))
+done
+exit 0
