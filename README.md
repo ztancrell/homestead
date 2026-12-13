@@ -35,6 +35,9 @@ Each component is its own fork, tracked here as a git submodule.
 They are my `~/.config` files made machine-neutral: no monitor layout (xrandr), Synergy or
 redshift script, paths under `/usr/share/homestead`, `loginctl suspend`, and the cursor set by
 `XCURSOR_THEME` in the Openbox `environment`. Files in `~/.config` still override them.
+The autostart sets a random wallpaper from `/usr/share/backgrounds/homestead` with feh; a
+`~/.config/homestead/wallpaper-dirs` file listing folders (absolute paths, one per line) makes it
+pick from those instead, and it falls back to the Homestead set if feh loads none of them.
 The autostart starts `xss-lock --transfer-sleep-lock -- /usr/share/homestead/scripts/lock.sh`:
 the screen locks (i3lock-color drawn as a fake terminal login: greeter with the real kernel and
 hostname, `Password:` and a thin input line) before every suspend, including the sleep key's

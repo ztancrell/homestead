@@ -30,8 +30,11 @@ bash /usr/share/homestead/scripts/device-monitor.sh >/dev/null 2>&1 &
 /usr/bin/fastcompmgr --unredir-fullscreen --unredir-allow-zone 620x360-0+40 &
 sleep 1
 
-# wallpaper (FIXED: removed trailing '>')
-feh --bg-fill --randomize -r /usr/share/backgrounds/homestead
+# wallpaper: a random pick from the Homestead set, or from the folders listed (absolute paths, one per
+# line) in ~/.config/homestead/wallpaper-dirs; falls back to the Homestead set if none of those load.
+wp="$HOME/.config/homestead/wallpaper-dirs"
+if [ -s "$wp" ] && grep -v '^[[:space:]]*$' "$wp" | xargs -d '\n' feh --bg-fill --randomize -r; then :
+else feh --bg-fill --randomize -r /usr/share/backgrounds/homestead; fi
 
 # tint2 and dunst
 tint2 -c "${HOMESTEAD_TINT2RC:-/etc/xdg/tint2/tint2rc}" &
