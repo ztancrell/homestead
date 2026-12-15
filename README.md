@@ -99,3 +99,8 @@ keyboard/mouse with a MacBook Pro 2019, macOS + Boot Camp). `CLAUDE.md` has buil
 ```sh
 git clone --recurse-submodules https://github.com/ztancrell/homestead.git
 ```
+
+## License
+
+GPL-3.0; see [LICENSE](LICENSE). It covers my own work in this repo. The wallpapers, the `KDE-classic` icons and the
+submodules keep their own authors' licences.
