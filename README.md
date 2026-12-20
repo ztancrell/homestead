@@ -38,11 +38,10 @@ redshift script, paths under `/usr/share/homestead`, `loginctl suspend`, and the
 The autostart sets a random wallpaper from `/usr/share/backgrounds/homestead` with feh; a
 `~/.config/homestead/wallpaper-dirs` file listing folders (absolute paths, one per line) makes it
 pick from those instead, and it falls back to the Homestead set if feh loads none of them.
-The autostart starts `xss-lock --transfer-sleep-lock -- /usr/share/homestead/scripts/lock.sh`:
-the screen locks (i3lock-color drawn as a fake terminal login: greeter with the real kernel and
-hostname, `Password:` and a thin input line) before every suspend, including the sleep key's
-`loginctl suspend`, on `loginctl lock-session`, and when the X screensaver starts (X's default:
-after 10 idle minutes). W-l and the screensaver key in `rc.xml` run the same `scripts/lock.sh`.
+Nothing locks the screen automatically: the X screensaver only blanks it (after 10 idle minutes,
+monitors off a minute later). W-l and the screensaver key in `rc.xml` run `scripts/lock.sh`, which
+locks with i3lock-color drawn as a fake terminal login (greeter with the real kernel and hostname,
+`Password:` and a thin input line).
 It pauses dunst while locked, so notifications don't show over the lock screen, and resumes it
 after unlock (dunst then shows the held notifications).
 The Login keyring (oo7) unlocks at login through ly's PAM file, `/etc/pam.d/ly`: a `pam_exec`

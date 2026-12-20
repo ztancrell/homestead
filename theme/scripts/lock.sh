@@ -1,7 +1,7 @@
 #!/bin/bash
-# Screen lock for every lock path: xss-lock (suspend, lock-session, X screensaver), W-l and
-# the screensaver key. Pauses dunst so notifications don't draw over i3lock, and resumes it
-# after unlock; dunst then shows the notifications it held back.
+# Screen lock for W-l and the screensaver key (nothing locks automatically). Pauses dunst so
+# notifications don't draw over i3lock, and resumes it after unlock; dunst then shows the
+# notifications it held back.
 
 # Resume dunst when the script ends, unless i3lock is still up (the script was killed while
 # locked): then dunst stays paused, so notifications never draw over the lock; run
@@ -49,12 +49,5 @@ i3lock -n -c 0d0d0dff \
   --wrong-color=b0b0b0ff --wrong-align=1 --wrong-pos="x+$x:$pw_y+$line" \
   --modif-color=b22222ff &
 lock_pid=$!
-
-# xss-lock --transfer-sleep-lock passes its sleep-delay lock as fd $XSS_SLEEP_LOCK_FD; i3lock
-# closes its copy once the lock is up, but the suspend waits until every copy is closed, so
-# close ours now. Only a plain number reaches eval. Unset on the W-l path.
-if [[ "$XSS_SLEEP_LOCK_FD" =~ ^[0-9]+$ ]]; then
-    eval "exec $XSS_SLEEP_LOCK_FD<&-"
-fi
 
 wait "$lock_pid"
