@@ -22,8 +22,8 @@ The packages replace the stock `xlibre-xserver`, `xlibre-input-libinput`, `openb
 
 Superseded (2026-11-21): packaged by ../zpt-cachy (`[zpt-cachy]`, `zpt-cachy-desktop`) while this
 machine ran CachyOS; zpt-cachy was called zpt2linux until 2026-11-09. The machine now runs Artix and
-the packages come from ../zpt-artix; the local zpt-cachy clone was deleted (GitHub ztancrell/zpt-cachy
-remains).
+the packages come from ../zpt-artix; the local zpt-cachy clone and its GitHub repo were deleted
+(2026-11-23).
 
 To ship a component change: commit and push it in the fork, bump the submodule pointer here
 and push, then in `../zpt-artix` bump `_commit` and `pkgver` in the matching PKGBUILD, test with
