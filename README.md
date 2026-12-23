@@ -1,6 +1,7 @@
 # homestead
 
-> *AI-assisted*: I direct, test and ship; AI helps with the work. [My other projects and their tags](https://github.com/ztancrell)
+> [!NOTE]
+> **AI-assisted** <sup>[About my tags](https://github.com/ztancrell)</sup>
 
 My patched X11 desktop stack, running daily on Artix Linux (OpenRC). It is installed as pacman packages
 built from these forks by [zpt-artix](https://github.com/ztancrell/zpt-artix) (`zpt-artix-desktop`).
