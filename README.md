@@ -1,7 +1,6 @@
 # homestead
 
-> [!NOTE]
-> **AI-assisted** <sup>[About my tags](https://github.com/ztancrell)</sup>
+[![AI-assisted](https://raw.githubusercontent.com/ztancrell/ztancrell/main/imgs/ai-assisted.svg)](https://github.com/ztancrell)
 
 My patched X11 desktop stack, running daily on Artix Linux (OpenRC). It is installed as pacman packages
 built from these forks by [zpt-artix](https://github.com/ztancrell/zpt-artix) (`zpt-artix-desktop`).
